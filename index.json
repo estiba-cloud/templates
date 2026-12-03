@@ -60,12 +60,6 @@
      "MARIADB_PASSWORD": "${PASSWORD}",
      "MARIADB_ROOT_PASSWORD": "${ROOT_PASSWORD}"
     },
-    "ports": [
-     {
-      "port": 3306,
-      "protocol": "tcp"
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -75,7 +69,7 @@
     "grace": 60
    },
    "logo": "list/mariadb/logo.svg",
-   "updatedAt": "2026-11-26T19:42:18.000Z"
+   "updatedAt": "2026-12-03T12:30:49.000Z"
   },
   {
    "id": "mongodb",
@@ -104,12 +98,6 @@
     "secrets": {
      "MONGO_INITDB_ROOT_PASSWORD": "${PASSWORD}"
     },
-    "ports": [
-     {
-      "port": 27017,
-      "protocol": "tcp"
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -119,7 +107,7 @@
     "grace": 60
    },
    "logo": "list/mongodb/logo.svg",
-   "updatedAt": "2026-11-26T19:42:18.000Z"
+   "updatedAt": "2026-12-03T12:30:49.000Z"
   },
   {
    "id": "postgres",
@@ -149,12 +137,6 @@
     "secrets": {
      "POSTGRES_PASSWORD": "${PASSWORD}"
     },
-    "ports": [
-     {
-      "port": 5432,
-      "protocol": "tcp"
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -164,7 +146,7 @@
     "grace": 60
    },
    "logo": "list/postgres/logo.svg",
-   "updatedAt": "2026-11-26T19:42:18.000Z"
+   "updatedAt": "2026-12-03T12:30:49.000Z"
   },
   {
    "id": "valkey",
@@ -185,12 +167,6 @@
     "secrets": {
      "VALKEY_EXTRA_FLAGS": "--requirepass ${PASSWORD} --appendonly yes"
     },
-    "ports": [
-     {
-      "port": 6379,
-      "protocol": "tcp"
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -200,7 +176,7 @@
     "grace": 60
    },
    "logo": "list/valkey/logo.svg",
-   "updatedAt": "2026-11-26T19:42:18.000Z"
+   "updatedAt": "2026-12-03T12:30:49.000Z"
   }
  ]
 }
