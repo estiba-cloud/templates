@@ -17,12 +17,6 @@
     "secrets": {
       "VALKEY_EXTRA_FLAGS": "--requirepass ${PASSWORD} --appendonly yes"
     },
-    "ports": [
-      {
-        "port": 6379,
-        "protocol": "tcp"
-      }
-    ],
     "volumes": [
       {
         "folder": "data",

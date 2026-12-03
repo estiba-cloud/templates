@@ -25,12 +25,6 @@
     "secrets": {
       "MONGO_INITDB_ROOT_PASSWORD": "${PASSWORD}"
     },
-    "ports": [
-      {
-        "port": 27017,
-        "protocol": "tcp"
-      }
-    ],
     "volumes": [
       {
         "folder": "data",

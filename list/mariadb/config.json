@@ -32,12 +32,6 @@
       "MARIADB_PASSWORD": "${PASSWORD}",
       "MARIADB_ROOT_PASSWORD": "${ROOT_PASSWORD}"
     },
-    "ports": [
-      {
-        "port": 3306,
-        "protocol": "tcp"
-      }
-    ],
     "volumes": [
       {
         "folder": "data",

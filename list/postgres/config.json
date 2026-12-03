@@ -26,12 +26,6 @@
     "secrets": {
       "POSTGRES_PASSWORD": "${PASSWORD}"
     },
-    "ports": [
-      {
-        "port": 5432,
-        "protocol": "tcp"
-      }
-    ],
     "volumes": [
       {
         "folder": "data",

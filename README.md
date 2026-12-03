@@ -24,7 +24,6 @@ Open a pull request with one folder, `list/<id>/`, holding `config.json` and `lo
     "image": "mariadb:11.8",
     "env": { "MARIADB_USER": "${USER}", "MARIADB_DATABASE": "${USER}" },
     "secrets": { "MARIADB_PASSWORD": "${PASSWORD}" },
-    "ports": [{ "port": 3306, "protocol": "tcp" }],
     "volumes": [{ "folder": "data", "path": "/var/lib/mysql" }]
   }
 }
@@ -36,4 +35,4 @@ Open a pull request with one folder, `list/<id>/`, holding `config.json` and `lo
 - `inputs` are what the person fills in, all required. `default` fills one in, `generate: true` fills it with 32 random letters and digits (for passwords), and `type: "domain"` asks for a domain of theirs. Each `${NAME}` in `service` is replaced with its value.
 - `service` holds the fields of a service as Estiba's `create_service` takes them, without its name: `image`, `command`, `env`, `secrets`, `ports`, `domains`, `volumes`, `alwaysOn` and `grace`. Passwords go in `secrets`, files that must last in `volumes`. The image has a tag that is not `latest`, and Estiba does not update it by itself.
 
-A service with `ports` is reached at `ports.estiba.cloud` on a public port, from anywhere: that is why passwords are generated. Estiba only lists images it can run as they are, with no Docker socket and nothing privileged.
+A database needs no `ports`: the person's apps reach it through Estiba's private network once linked to it, and their own computer through Estiba's VPN. Only list `ports` for clients that must come from the internet (a game server, say): each is a public port at `ports.estiba.cloud`, open to anyone and paid by the month, so passwords are generated anyway. Estiba only lists images it can run as they are, with no Docker socket and nothing privileged.
