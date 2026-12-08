@@ -5,6 +5,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "
 import Ajv from "ajv/dist/2020.js";
 
 const MAX_LOGO = 64 * 1024; // bytes
+const MAX_SCREENSHOT = 200 * 1024; // bytes
 
 // git's answer, or "" before the first commit.
 const git = (...args) => {
@@ -33,9 +34,12 @@ const templates = readdirSync("list")
     const logo = [`${dir}/logo.svg`, `${dir}/logo.png`].find(existsSync);
     if (!logo) fail("it needs a logo.svg or logo.png");
     else if (statSync(logo).size > MAX_LOGO) fail(`${logo} is over ${MAX_LOGO / 1024} KB`);
+    // Optional: the app itself, for the website.
+    const screenshot = existsSync(`${dir}/screenshot.webp`) ? `${dir}/screenshot.webp` : undefined;
+    if (screenshot && statSync(screenshot).size > MAX_SCREENSHOT) fail(`${screenshot} is over ${MAX_SCREENSHOT / 1024} KB`);
     // When something in its folder last changed; now for one not committed yet.
     const updatedAt = git("log", "-1", "--format=%cI", "--", dir);
-    return { id, ...t, logo, updatedAt: new Date(updatedAt || Date.now()).toISOString() };
+    return { id, ...t, logo, screenshot, updatedAt: new Date(updatedAt || Date.now()).toISOString() };
   });
 
 if (errors.length) {

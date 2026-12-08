@@ -6,7 +6,7 @@ Every push to `main` checks them and writes them all to `index.json`, which CI c
 
 ## Add your app
 
-Open a pull request with one folder, `list/<id>/`, holding `config.json` and `logo.svg` (or `logo.png`, square, up to 64 KB). The `id` becomes the service's name, so it is lowercase letters, digits, `.`, `_` or `-`. `node build.mjs` (after `npm ci`) checks it the same way the pull request does.
+Open a pull request with one folder, `list/<id>/`, holding `config.json` and `logo.svg` (or `logo.png`, square, up to 64 KB), and if you can `screenshot.webp`, the app itself at 1280×800 (up to 200 KB), which Estiba's website shows. The `id` becomes the service's name, so it is lowercase letters, digits, `.`, `_` or `-`. `node build.mjs` (after `npm ci`) checks it the same way the pull request does.
 
 ```json
 {
