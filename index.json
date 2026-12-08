@@ -27,6 +27,136 @@
    "updatedAt": "2026-11-26T19:42:18.000Z"
   },
   {
+   "id": "code-server",
+   "name": "code-server",
+   "description": "VS Code in the browser, with a password, keeping your projects, settings and extensions.",
+   "category": "development",
+   "url": "https://coder.com/docs/code-server",
+   "author": "https://github.com/coder",
+   "inputs": [
+    {
+     "name": "DOMAIN",
+     "label": "Domain",
+     "type": "domain"
+    },
+    {
+     "name": "PASSWORD",
+     "label": "Password",
+     "generate": true
+    }
+   ],
+   "service": {
+    "image": "codercom/code-server:4.149.0",
+    "secrets": {
+     "PASSWORD": "${PASSWORD}"
+    },
+    "domains": [
+     {
+      "domain": "${DOMAIN}",
+      "port": 8080
+     }
+    ],
+    "volumes": [
+     {
+      "folder": "data",
+      "path": "/home/coder"
+     }
+    ],
+    "grace": 30
+   },
+   "logo": "list/code-server/logo.svg",
+   "screenshot": "list/code-server/screenshot.webp",
+   "updatedAt": "2026-12-08T21:50:23.000Z"
+  },
+  {
+   "id": "gitea",
+   "name": "Gitea",
+   "description": "Self-hosted Git service with issues, pull requests, packages and CI, served over HTTPS.",
+   "category": "development",
+   "url": "https://about.gitea.com",
+   "author": "https://github.com/go-gitea",
+   "inputs": [
+    {
+     "name": "DOMAIN",
+     "label": "Domain",
+     "type": "domain"
+    }
+   ],
+   "service": {
+    "image": "gitea/gitea:28-rootless",
+    "env": {
+     "GITEA__server__ROOT_URL": "https://${DOMAIN}/",
+     "GITEA__server__DOMAIN": "${DOMAIN}",
+     "GITEA__server__DISABLE_SSH": "true"
+    },
+    "domains": [
+     {
+      "domain": "${DOMAIN}",
+      "port": 3000
+     }
+    ],
+    "volumes": [
+     {
+      "folder": "data",
+      "path": "/var/lib/gitea"
+     },
+     {
+      "folder": "config",
+      "path": "/etc/gitea"
+     }
+    ],
+    "grace": 30
+   },
+   "logo": "list/gitea/logo.svg",
+   "screenshot": "list/gitea/screenshot.webp",
+   "updatedAt": "2026-12-08T21:50:23.000Z"
+  },
+  {
+   "id": "grafana",
+   "name": "Grafana",
+   "description": "Dashboards and alerts for metrics, logs and traces from Prometheus, Loki, SQL databases and more.",
+   "category": "monitoring",
+   "url": "https://grafana.com/oss/grafana/",
+   "author": "https://github.com/grafana",
+   "inputs": [
+    {
+     "name": "DOMAIN",
+     "label": "Domain",
+     "type": "domain"
+    },
+    {
+     "name": "ADMIN_PASSWORD",
+     "label": "Password of the user admin",
+     "generate": true
+    }
+   ],
+   "service": {
+    "image": "grafana/grafana:13.4",
+    "env": {
+     "GF_SERVER_ROOT_URL": "https://${DOMAIN}/"
+    },
+    "secrets": {
+     "GF_SECURITY_ADMIN_PASSWORD": "${ADMIN_PASSWORD}"
+    },
+    "domains": [
+     {
+      "domain": "${DOMAIN}",
+      "port": 3000
+     }
+    ],
+    "volumes": [
+     {
+      "folder": "data",
+      "path": "/var/lib/grafana"
+     }
+    ],
+    "grace": 30
+   },
+   "logo": "list/grafana/logo.svg",
+   "screenshot": "list/grafana/screenshot.webp",
+   "updatedAt": "2026-12-08T21:50:23.000Z"
+  },
+  {
    "id": "mariadb",
    "name": "MariaDB",
    "description": "MySQL-compatible database, with one user and a database of the same name.",
@@ -72,6 +202,52 @@
    "updatedAt": "2026-12-03T12:30:49.000Z"
   },
   {
+   "id": "metabase",
+   "name": "Metabase",
+   "description": "Business intelligence: ask questions of your databases and share charts and dashboards.",
+   "category": "database",
+   "url": "https://www.metabase.com",
+   "author": "https://github.com/metabase",
+   "inputs": [
+    {
+     "name": "DOMAIN",
+     "label": "Domain",
+     "type": "domain"
+    },
+    {
+     "name": "SESSION_KEY",
+     "label": "Session key",
+     "generate": true
+    }
+   ],
+   "service": {
+    "image": "metabase/metabase:v0.65.x",
+    "env": {
+     "MB_DB_FILE": "/metabase-data/metabase.db",
+     "MB_SITE_URL": "https://${DOMAIN}"
+    },
+    "secrets": {
+     "MB_SESSION_SECRET_KEY": "${SESSION_KEY}"
+    },
+    "domains": [
+     {
+      "domain": "${DOMAIN}",
+      "port": 3000
+     }
+    ],
+    "volumes": [
+     {
+      "folder": "data",
+      "path": "/metabase-data"
+     }
+    ],
+    "grace": 30
+   },
+   "logo": "list/metabase/logo.svg",
+   "screenshot": "list/metabase/screenshot.webp",
+   "updatedAt": "2026-12-08T21:50:23.000Z"
+  },
+  {
    "id": "mongodb",
    "name": "MongoDB",
    "description": "Document database, with one administrator user.",
@@ -108,6 +284,135 @@
    },
    "logo": "list/mongodb/logo.svg",
    "updatedAt": "2026-12-03T12:30:49.000Z"
+  },
+  {
+   "id": "n8n",
+   "name": "n8n",
+   "description": "Workflow automation with a visual editor, hundreds of integrations and AI agents.",
+   "category": "automation",
+   "url": "https://n8n.io",
+   "author": "https://github.com/n8n-io",
+   "inputs": [
+    {
+     "name": "DOMAIN",
+     "label": "Domain",
+     "type": "domain"
+    },
+    {
+     "name": "ENCRYPTION_KEY",
+     "label": "Encryption key",
+     "generate": true
+    }
+   ],
+   "service": {
+    "image": "n8nio/n8n:3.5.4",
+    "env": {
+     "N8N_EDITOR_BASE_URL": "https://${DOMAIN}/",
+     "N8N_WEBHOOK_URL": "https://${DOMAIN}/",
+     "N8N_PROXY_HOPS": "1"
+    },
+    "secrets": {
+     "N8N_ENCRYPTION_KEY": "${ENCRYPTION_KEY}"
+    },
+    "domains": [
+     {
+      "domain": "${DOMAIN}",
+      "port": 5678
+     }
+    ],
+    "volumes": [
+     {
+      "folder": "data",
+      "path": "/home/node/.n8n"
+     }
+    ],
+    "grace": 30
+   },
+   "logo": "list/n8n/logo.svg",
+   "screenshot": "list/n8n/screenshot.webp",
+   "updatedAt": "2026-12-08T21:50:23.000Z"
+  },
+  {
+   "id": "nocodb",
+   "name": "NocoDB",
+   "description": "Spreadsheet-like interface for building databases, with grid, kanban, gallery and form views.",
+   "category": "database",
+   "url": "https://nocodb.com",
+   "author": "https://github.com/nocodb",
+   "inputs": [
+    {
+     "name": "DOMAIN",
+     "label": "Domain",
+     "type": "domain"
+    }
+   ],
+   "service": {
+    "image": "nocodb/nocodb:2026.11.0",
+    "env": {
+     "NC_PUBLIC_URL": "https://${DOMAIN}"
+    },
+    "domains": [
+     {
+      "domain": "${DOMAIN}",
+      "port": 8080
+     }
+    ],
+    "volumes": [
+     {
+      "folder": "data",
+      "path": "/usr/app/data"
+     }
+    ],
+    "grace": 30
+   },
+   "logo": "list/nocodb/logo.svg",
+   "screenshot": "list/nocodb/screenshot.webp",
+   "updatedAt": "2026-12-08T21:50:23.000Z"
+  },
+  {
+   "id": "open-webui",
+   "name": "Open WebUI",
+   "description": "Chat interface for AI models from OpenAI-compatible APIs and Ollama, with documents and tools.",
+   "category": "ai",
+   "url": "https://openwebui.com",
+   "author": "https://github.com/open-webui",
+   "inputs": [
+    {
+     "name": "DOMAIN",
+     "label": "Domain",
+     "type": "domain"
+    },
+    {
+     "name": "SECRET_KEY",
+     "label": "Secret key",
+     "generate": true
+    }
+   ],
+   "service": {
+    "image": "ghcr.io/open-webui/open-webui:0.14",
+    "env": {
+     "WEBUI_URL": "https://${DOMAIN}"
+    },
+    "secrets": {
+     "WEBUI_SECRET_KEY": "${SECRET_KEY}"
+    },
+    "domains": [
+     {
+      "domain": "${DOMAIN}",
+      "port": 8080
+     }
+    ],
+    "volumes": [
+     {
+      "folder": "data",
+      "path": "/app/backend/data"
+     }
+    ],
+    "grace": 30
+   },
+   "logo": "list/open-webui/logo.png",
+   "screenshot": "list/open-webui/screenshot.webp",
+   "updatedAt": "2026-12-08T21:50:23.000Z"
   },
   {
    "id": "postgres",
@@ -149,6 +454,40 @@
    "updatedAt": "2026-12-03T12:30:49.000Z"
   },
   {
+   "id": "uptime-kuma",
+   "name": "Uptime Kuma",
+   "description": "Monitors websites and services, alerts you when they go down and publishes status pages.",
+   "category": "monitoring",
+   "url": "https://uptime.kuma.pet",
+   "author": "https://github.com/louislam",
+   "inputs": [
+    {
+     "name": "DOMAIN",
+     "label": "Domain",
+     "type": "domain"
+    }
+   ],
+   "service": {
+    "image": "louislam/uptime-kuma:2-rootless",
+    "domains": [
+     {
+      "domain": "${DOMAIN}",
+      "port": 3001
+     }
+    ],
+    "volumes": [
+     {
+      "folder": "data",
+      "path": "/app/data"
+     }
+    ],
+    "grace": 30
+   },
+   "logo": "list/uptime-kuma/logo.svg",
+   "screenshot": "list/uptime-kuma/screenshot.webp",
+   "updatedAt": "2026-12-08T21:50:23.000Z"
+  },
+  {
    "id": "valkey",
    "name": "Valkey",
    "description": "In-memory key-value store compatible with Redis, saved to disk.",
@@ -177,6 +516,43 @@
    },
    "logo": "list/valkey/logo.svg",
    "updatedAt": "2026-12-03T12:30:49.000Z"
+  },
+  {
+   "id": "vaultwarden",
+   "name": "Vaultwarden",
+   "description": "Password manager server that works with the Bitwarden apps and browser extensions.",
+   "category": "storage",
+   "url": "https://github.com/dani-garcia/vaultwarden",
+   "author": "https://github.com/dani-garcia",
+   "inputs": [
+    {
+     "name": "DOMAIN",
+     "label": "Domain",
+     "type": "domain"
+    }
+   ],
+   "service": {
+    "image": "vaultwarden/server:1.37.5",
+    "env": {
+     "DOMAIN": "https://${DOMAIN}"
+    },
+    "domains": [
+     {
+      "domain": "${DOMAIN}",
+      "port": 80
+     }
+    ],
+    "volumes": [
+     {
+      "folder": "data",
+      "path": "/data"
+     }
+    ],
+    "grace": 30
+   },
+   "logo": "list/vaultwarden/logo.svg",
+   "screenshot": "list/vaultwarden/screenshot.webp",
+   "updatedAt": "2026-12-08T21:50:23.000Z"
   }
  ]
 }
