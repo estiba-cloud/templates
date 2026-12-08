@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema.json",
+  "name": "n8n",
+  "description": "Workflow automation with a visual editor, hundreds of integrations and AI agents.",
+  "category": "automation",
+  "url": "https://n8n.io",
+  "author": "https://github.com/n8n-io",
+  "inputs": [
+    {
+      "name": "DOMAIN",
+      "label": "Domain",
+      "type": "domain"
+    },
+    {
+      "name": "ENCRYPTION_KEY",
+      "label": "Encryption key",
+      "generate": true
+    }
+  ],
+  "service": {
+    "image": "n8nio/n8n:3.5.4",
+    "env": {
+      "N8N_EDITOR_BASE_URL": "https://${DOMAIN}/",
+      "N8N_WEBHOOK_URL": "https://${DOMAIN}/",
+      "N8N_PROXY_HOPS": "1"
+    },
+    "secrets": {
+      "N8N_ENCRYPTION_KEY": "${ENCRYPTION_KEY}"
+    },
+    "domains": [
+      {
+        "domain": "${DOMAIN}",
+        "port": 5678
+      }
+    ],
+    "volumes": [
+      {
+        "folder": "data",
+        "path": "/home/node/.n8n"
+      }
+    ],
+    "grace": 30
+  }
+}

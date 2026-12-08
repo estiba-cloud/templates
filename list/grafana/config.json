@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json",
+  "name": "Grafana",
+  "description": "Dashboards and alerts for metrics, logs and traces from Prometheus, Loki, SQL databases and more.",
+  "category": "monitoring",
+  "url": "https://grafana.com/oss/grafana/",
+  "author": "https://github.com/grafana",
+  "inputs": [
+    {
+      "name": "DOMAIN",
+      "label": "Domain",
+      "type": "domain"
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "label": "Password of the user admin",
+      "generate": true
+    }
+  ],
+  "service": {
+    "image": "grafana/grafana:13.4",
+    "env": {
+      "GF_SERVER_ROOT_URL": "https://${DOMAIN}/"
+    },
+    "secrets": {
+      "GF_SECURITY_ADMIN_PASSWORD": "${ADMIN_PASSWORD}"
+    },
+    "domains": [
+      {
+        "domain": "${DOMAIN}",
+        "port": 3000
+      }
+    ],
+    "volumes": [
+      {
+        "folder": "data",
+        "path": "/var/lib/grafana"
+      }
+    ],
+    "grace": 30
+  }
+}

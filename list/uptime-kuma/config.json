@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json",
+  "name": "Uptime Kuma",
+  "description": "Monitors websites and services, alerts you when they go down and publishes status pages.",
+  "category": "monitoring",
+  "url": "https://uptime.kuma.pet",
+  "author": "https://github.com/louislam",
+  "inputs": [
+    {
+      "name": "DOMAIN",
+      "label": "Domain",
+      "type": "domain"
+    }
+  ],
+  "service": {
+    "image": "louislam/uptime-kuma:2-rootless",
+    "domains": [
+      {
+        "domain": "${DOMAIN}",
+        "port": 3001
+      }
+    ],
+    "volumes": [
+      {
+        "folder": "data",
+        "path": "/app/data"
+      }
+    ],
+    "grace": 30
+  }
+}

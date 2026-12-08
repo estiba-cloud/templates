@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json",
+  "name": "Open WebUI",
+  "description": "Chat interface for AI models from OpenAI-compatible APIs and Ollama, with documents and tools.",
+  "category": "ai",
+  "url": "https://openwebui.com",
+  "author": "https://github.com/open-webui",
+  "inputs": [
+    {
+      "name": "DOMAIN",
+      "label": "Domain",
+      "type": "domain"
+    },
+    {
+      "name": "SECRET_KEY",
+      "label": "Secret key",
+      "generate": true
+    }
+  ],
+  "service": {
+    "image": "ghcr.io/open-webui/open-webui:0.14",
+    "env": {
+      "WEBUI_URL": "https://${DOMAIN}"
+    },
+    "secrets": {
+      "WEBUI_SECRET_KEY": "${SECRET_KEY}"
+    },
+    "domains": [
+      {
+        "domain": "${DOMAIN}",
+        "port": 8080
+      }
+    ],
+    "volumes": [
+      {
+        "folder": "data",
+        "path": "/app/backend/data"
+      }
+    ],
+    "grace": 30
+  }
+}

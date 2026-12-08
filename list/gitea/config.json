@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema.json",
+  "name": "Gitea",
+  "description": "Self-hosted Git service with issues, pull requests, packages and CI, served over HTTPS.",
+  "category": "development",
+  "url": "https://about.gitea.com",
+  "author": "https://github.com/go-gitea",
+  "inputs": [
+    {
+      "name": "DOMAIN",
+      "label": "Domain",
+      "type": "domain"
+    }
+  ],
+  "service": {
+    "image": "gitea/gitea:28-rootless",
+    "env": {
+      "GITEA__server__ROOT_URL": "https://${DOMAIN}/",
+      "GITEA__server__DOMAIN": "${DOMAIN}",
+      "GITEA__server__DISABLE_SSH": "true"
+    },
+    "domains": [
+      {
+        "domain": "${DOMAIN}",
+        "port": 3000
+      }
+    ],
+    "volumes": [
+      {
+        "folder": "data",
+        "path": "/var/lib/gitea"
+      },
+      {
+        "folder": "config",
+        "path": "/etc/gitea"
+      }
+    ],
+    "grace": 30
+  }
+}

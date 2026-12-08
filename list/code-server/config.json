@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema.json",
+  "name": "code-server",
+  "description": "VS Code in the browser, with a password, keeping your projects, settings and extensions.",
+  "category": "development",
+  "url": "https://coder.com/docs/code-server",
+  "author": "https://github.com/coder",
+  "inputs": [
+    {
+      "name": "DOMAIN",
+      "label": "Domain",
+      "type": "domain"
+    },
+    {
+      "name": "PASSWORD",
+      "label": "Password",
+      "generate": true
+    }
+  ],
+  "service": {
+    "image": "codercom/code-server:4.149.0",
+    "secrets": {
+      "PASSWORD": "${PASSWORD}"
+    },
+    "domains": [
+      {
+        "domain": "${DOMAIN}",
+        "port": 8080
+      }
+    ],
+    "volumes": [
+      {
+        "folder": "data",
+        "path": "/home/coder"
+      }
+    ],
+    "grace": 30
+  }
+}

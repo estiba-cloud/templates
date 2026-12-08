@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema.json",
+  "name": "NocoDB",
+  "description": "Spreadsheet-like interface for building databases, with grid, kanban, gallery and form views.",
+  "category": "database",
+  "url": "https://nocodb.com",
+  "author": "https://github.com/nocodb",
+  "inputs": [
+    {
+      "name": "DOMAIN",
+      "label": "Domain",
+      "type": "domain"
+    }
+  ],
+  "service": {
+    "image": "nocodb/nocodb:2026.11.0",
+    "env": {
+      "NC_PUBLIC_URL": "https://${DOMAIN}"
+    },
+    "domains": [
+      {
+        "domain": "${DOMAIN}",
+        "port": 8080
+      }
+    ],
+    "volumes": [
+      {
+        "folder": "data",
+        "path": "/usr/app/data"
+      }
+    ],
+    "grace": 30
+  }
+}
