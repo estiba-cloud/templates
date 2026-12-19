@@ -17,17 +17,17 @@
       "generate": true
     }
   ],
+  "domains": [
+    {
+      "domain": "${DOMAIN}",
+      "port": 8080
+    }
+  ],
   "service": {
     "image": "codercom/code-server:4.149.0",
     "secrets": {
       "PASSWORD": "${PASSWORD}"
     },
-    "domains": [
-      {
-        "domain": "${DOMAIN}",
-        "port": 8080
-      }
-    ],
     "volumes": [
       {
         "folder": "data",

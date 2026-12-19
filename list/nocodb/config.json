@@ -12,17 +12,17 @@
       "type": "domain"
     }
   ],
+  "domains": [
+    {
+      "domain": "${DOMAIN}",
+      "port": 8080
+    }
+  ],
   "service": {
     "image": "nocodb/nocodb:2026.11.0",
     "env": {
       "NC_PUBLIC_URL": "https://${DOMAIN}"
     },
-    "domains": [
-      {
-        "domain": "${DOMAIN}",
-        "port": 8080
-      }
-    ],
     "volumes": [
       {
         "folder": "data",

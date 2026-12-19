@@ -27,7 +27,7 @@ const templates = readdirSync("list")
     if (!existsSync(`${dir}/config.json`)) return fail("it needs a config.json");
     const { $schema, ...t } = JSON.parse(readFileSync(`${dir}/config.json`, "utf8"));
     if (!validate(t)) validate.errors.forEach((e) => fail(`${e.instancePath || "/"} ${e.message}`));
-    const used = new Set([...JSON.stringify(t.service ?? {}).matchAll(/\$\{(\w+)\}/g)].map((m) => m[1]));
+    const used = new Set([...JSON.stringify([t.service, t.domains]).matchAll(/\$\{(\w+)\}/g)].map((m) => m[1]));
     const names = (t.inputs ?? []).map((i) => i.name);
     for (const n of used) if (!names.includes(n)) fail(`\${${n}} is not an input`);
     for (const n of names) if (!used.has(n)) fail(`the input ${n} is not used`);

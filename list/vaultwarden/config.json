@@ -12,17 +12,17 @@
       "type": "domain"
     }
   ],
+  "domains": [
+    {
+      "domain": "${DOMAIN}",
+      "port": 80
+    }
+  ],
   "service": {
     "image": "vaultwarden/server:1.37.5",
     "env": {
       "DOMAIN": "https://${DOMAIN}"
     },
-    "domains": [
-      {
-        "domain": "${DOMAIN}",
-        "port": 80
-      }
-    ],
     "volumes": [
       {
         "folder": "data",

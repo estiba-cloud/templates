@@ -12,6 +12,12 @@
       "type": "domain"
     }
   ],
+  "domains": [
+    {
+      "domain": "${DOMAIN}",
+      "port": 3000
+    }
+  ],
   "service": {
     "image": "gitea/gitea:28-rootless",
     "env": {
@@ -19,12 +25,6 @@
       "GITEA__server__DOMAIN": "${DOMAIN}",
       "GITEA__server__DISABLE_SSH": "true"
     },
-    "domains": [
-      {
-        "domain": "${DOMAIN}",
-        "port": 3000
-      }
-    ],
     "volumes": [
       {
         "folder": "data",

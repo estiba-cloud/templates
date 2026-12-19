@@ -12,13 +12,13 @@
       "type": "domain"
     }
   ],
+  "domains": [
+    {
+      "domain": "${DOMAIN}",
+      "port": 8080
+    }
+  ],
   "service": {
-    "image": "adminer:6",
-    "domains": [
-      {
-        "domain": "${DOMAIN}",
-        "port": 8080
-      }
-    ]
+    "image": "adminer:6"
   }
 }

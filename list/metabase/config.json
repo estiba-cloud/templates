@@ -17,6 +17,12 @@
       "generate": true
     }
   ],
+  "domains": [
+    {
+      "domain": "${DOMAIN}",
+      "port": 3000
+    }
+  ],
   "service": {
     "image": "metabase/metabase:v0.65.x",
     "env": {
@@ -26,12 +32,6 @@
     "secrets": {
       "MB_SESSION_SECRET_KEY": "${SESSION_KEY}"
     },
-    "domains": [
-      {
-        "domain": "${DOMAIN}",
-        "port": 3000
-      }
-    ],
     "volumes": [
       {
         "folder": "data",

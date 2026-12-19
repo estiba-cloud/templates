@@ -17,6 +17,12 @@
       "generate": true
     }
   ],
+  "domains": [
+    {
+      "domain": "${DOMAIN}",
+      "port": 3000
+    }
+  ],
   "service": {
     "image": "grafana/grafana:13.4",
     "env": {
@@ -25,12 +31,6 @@
     "secrets": {
       "GF_SECURITY_ADMIN_PASSWORD": "${ADMIN_PASSWORD}"
     },
-    "domains": [
-      {
-        "domain": "${DOMAIN}",
-        "port": 3000
-      }
-    ],
     "volumes": [
       {
         "folder": "data",

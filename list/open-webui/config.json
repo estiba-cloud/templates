@@ -17,6 +17,12 @@
       "generate": true
     }
   ],
+  "domains": [
+    {
+      "domain": "${DOMAIN}",
+      "port": 8080
+    }
+  ],
   "service": {
     "image": "ghcr.io/open-webui/open-webui:0.14",
     "env": {
@@ -25,12 +31,6 @@
     "secrets": {
       "WEBUI_SECRET_KEY": "${SECRET_KEY}"
     },
-    "domains": [
-      {
-        "domain": "${DOMAIN}",
-        "port": 8080
-      }
-    ],
     "volumes": [
       {
         "folder": "data",

@@ -94,6 +94,32 @@
         }
       }
     },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "port"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "https": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "Domains that send their visits to the service once it is made, each with the port its app listens on inside its container (`https`: the app serves HTTPS itself).",
+      "maxItems": 5
+    },
     "service": {
       "type": "object",
       "additionalProperties": false,
@@ -118,47 +144,6 @@
         },
         "secrets": {
           "$ref": "#/$defs/variables"
-        },
-        "ports": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "port"
-            ],
-            "properties": {
-              "port": {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 65535
-              }
-            }
-          }
-        },
-        "domains": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "domain",
-              "port"
-            ],
-            "properties": {
-              "domain": {
-                "type": "string"
-              },
-              "port": {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 65535
-              },
-              "https": {
-                "type": "boolean"
-              }
-            }
-          }
         },
         "volumes": {
           "type": "array",
