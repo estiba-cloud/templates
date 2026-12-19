@@ -14,17 +14,17 @@
      "type": "domain"
     }
    ],
+   "domains": [
+    {
+     "domain": "${DOMAIN}",
+     "port": 8080
+    }
+   ],
    "service": {
-    "image": "adminer:6",
-    "domains": [
-     {
-      "domain": "${DOMAIN}",
-      "port": 8080
-     }
-    ]
+    "image": "adminer:6"
    },
    "logo": "list/adminer/logo.svg",
-   "updatedAt": "2026-11-26T19:42:18.000Z"
+   "updatedAt": "2026-12-19T16:00:41.000Z"
   },
   {
    "id": "code-server",
@@ -45,17 +45,17 @@
      "generate": true
     }
    ],
+   "domains": [
+    {
+     "domain": "${DOMAIN}",
+     "port": 8080
+    }
+   ],
    "service": {
     "image": "codercom/code-server:4.149.0",
     "secrets": {
      "PASSWORD": "${PASSWORD}"
     },
-    "domains": [
-     {
-      "domain": "${DOMAIN}",
-      "port": 8080
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -66,7 +66,7 @@
    },
    "logo": "list/code-server/logo.svg",
    "screenshot": "list/code-server/screenshot.webp",
-   "updatedAt": "2026-12-08T21:50:23.000Z"
+   "updatedAt": "2026-12-19T16:00:41.000Z"
   },
   {
    "id": "gitea",
@@ -82,6 +82,12 @@
      "type": "domain"
     }
    ],
+   "domains": [
+    {
+     "domain": "${DOMAIN}",
+     "port": 3000
+    }
+   ],
    "service": {
     "image": "gitea/gitea:28-rootless",
     "env": {
@@ -89,12 +95,6 @@
      "GITEA__server__DOMAIN": "${DOMAIN}",
      "GITEA__server__DISABLE_SSH": "true"
     },
-    "domains": [
-     {
-      "domain": "${DOMAIN}",
-      "port": 3000
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -109,7 +109,7 @@
    },
    "logo": "list/gitea/logo.svg",
    "screenshot": "list/gitea/screenshot.webp",
-   "updatedAt": "2026-12-08T21:50:23.000Z"
+   "updatedAt": "2026-12-19T16:00:41.000Z"
   },
   {
    "id": "grafana",
@@ -130,6 +130,12 @@
      "generate": true
     }
    ],
+   "domains": [
+    {
+     "domain": "${DOMAIN}",
+     "port": 3000
+    }
+   ],
    "service": {
     "image": "grafana/grafana:13.4",
     "env": {
@@ -138,12 +144,6 @@
     "secrets": {
      "GF_SECURITY_ADMIN_PASSWORD": "${ADMIN_PASSWORD}"
     },
-    "domains": [
-     {
-      "domain": "${DOMAIN}",
-      "port": 3000
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -154,7 +154,7 @@
    },
    "logo": "list/grafana/logo.svg",
    "screenshot": "list/grafana/screenshot.webp",
-   "updatedAt": "2026-12-08T21:50:23.000Z"
+   "updatedAt": "2026-12-19T16:00:41.000Z"
   },
   {
    "id": "mariadb",
@@ -220,6 +220,12 @@
      "generate": true
     }
    ],
+   "domains": [
+    {
+     "domain": "${DOMAIN}",
+     "port": 3000
+    }
+   ],
    "service": {
     "image": "metabase/metabase:v0.65.x",
     "env": {
@@ -229,12 +235,6 @@
     "secrets": {
      "MB_SESSION_SECRET_KEY": "${SESSION_KEY}"
     },
-    "domains": [
-     {
-      "domain": "${DOMAIN}",
-      "port": 3000
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -245,7 +245,7 @@
    },
    "logo": "list/metabase/logo.svg",
    "screenshot": "list/metabase/screenshot.webp",
-   "updatedAt": "2026-12-08T21:50:23.000Z"
+   "updatedAt": "2026-12-19T16:00:41.000Z"
   },
   {
    "id": "mongodb",
@@ -304,6 +304,12 @@
      "generate": true
     }
    ],
+   "domains": [
+    {
+     "domain": "${DOMAIN}",
+     "port": 5678
+    }
+   ],
    "service": {
     "image": "n8nio/n8n:3.5.4",
     "env": {
@@ -314,12 +320,6 @@
     "secrets": {
      "N8N_ENCRYPTION_KEY": "${ENCRYPTION_KEY}"
     },
-    "domains": [
-     {
-      "domain": "${DOMAIN}",
-      "port": 5678
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -330,7 +330,7 @@
    },
    "logo": "list/n8n/logo.svg",
    "screenshot": "list/n8n/screenshot.webp",
-   "updatedAt": "2026-12-08T21:50:23.000Z"
+   "updatedAt": "2026-12-19T16:00:41.000Z"
   },
   {
    "id": "nocodb",
@@ -346,17 +346,17 @@
      "type": "domain"
     }
    ],
+   "domains": [
+    {
+     "domain": "${DOMAIN}",
+     "port": 8080
+    }
+   ],
    "service": {
     "image": "nocodb/nocodb:2026.11.0",
     "env": {
      "NC_PUBLIC_URL": "https://${DOMAIN}"
     },
-    "domains": [
-     {
-      "domain": "${DOMAIN}",
-      "port": 8080
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -367,7 +367,7 @@
    },
    "logo": "list/nocodb/logo.svg",
    "screenshot": "list/nocodb/screenshot.webp",
-   "updatedAt": "2026-12-08T21:50:23.000Z"
+   "updatedAt": "2026-12-19T16:00:41.000Z"
   },
   {
    "id": "open-webui",
@@ -388,6 +388,12 @@
      "generate": true
     }
    ],
+   "domains": [
+    {
+     "domain": "${DOMAIN}",
+     "port": 8080
+    }
+   ],
    "service": {
     "image": "ghcr.io/open-webui/open-webui:0.14",
     "env": {
@@ -396,12 +402,6 @@
     "secrets": {
      "WEBUI_SECRET_KEY": "${SECRET_KEY}"
     },
-    "domains": [
-     {
-      "domain": "${DOMAIN}",
-      "port": 8080
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -412,7 +412,7 @@
    },
    "logo": "list/open-webui/logo.png",
    "screenshot": "list/open-webui/screenshot.webp",
-   "updatedAt": "2026-12-08T21:50:23.000Z"
+   "updatedAt": "2026-12-19T16:00:41.000Z"
   },
   {
    "id": "postgres",
@@ -467,14 +467,14 @@
      "type": "domain"
     }
    ],
+   "domains": [
+    {
+     "domain": "${DOMAIN}",
+     "port": 3001
+    }
+   ],
    "service": {
     "image": "louislam/uptime-kuma:2-rootless",
-    "domains": [
-     {
-      "domain": "${DOMAIN}",
-      "port": 3001
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -485,7 +485,7 @@
    },
    "logo": "list/uptime-kuma/logo.svg",
    "screenshot": "list/uptime-kuma/screenshot.webp",
-   "updatedAt": "2026-12-08T21:50:23.000Z"
+   "updatedAt": "2026-12-19T16:00:41.000Z"
   },
   {
    "id": "valkey",
@@ -531,17 +531,17 @@
      "type": "domain"
     }
    ],
+   "domains": [
+    {
+     "domain": "${DOMAIN}",
+     "port": 80
+    }
+   ],
    "service": {
     "image": "vaultwarden/server:1.37.5",
     "env": {
      "DOMAIN": "https://${DOMAIN}"
     },
-    "domains": [
-     {
-      "domain": "${DOMAIN}",
-      "port": 80
-     }
-    ],
     "volumes": [
      {
       "folder": "data",
@@ -552,7 +552,7 @@
    },
    "logo": "list/vaultwarden/logo.svg",
    "screenshot": "list/vaultwarden/screenshot.webp",
-   "updatedAt": "2026-12-08T21:50:23.000Z"
+   "updatedAt": "2026-12-19T16:00:41.000Z"
   }
  ]
 }
