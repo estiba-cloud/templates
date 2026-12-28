@@ -173,6 +173,24 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 600
+        },
+        "runtime": {
+          "enum": [
+            "standard",
+            "virtual"
+          ],
+          "description": "`virtual` runs it in a virtual machine of its own, for what a container cannot do: Docker inside it, systemd, mounts."
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "cron",
+              "steps"
+            ]
+          },
+          "description": "What it does by itself at set times, such as updating to its image's newest version."
         }
       }
     }
