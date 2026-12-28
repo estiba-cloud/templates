@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema.json",
+  "name": "GitHub Actions runner",
+  "description": "Self-hosted runner for a repository's workflows, in a virtual machine with Docker inside to build images.",
+  "category": "development",
+  "url": "https://docs.github.com/actions/concepts/runners/self-hosted-runners",
+  "author": "https://github.com/myoung34",
+  "inputs": [
+    {
+      "name": "REPO",
+      "label": "Repository URL"
+    },
+    {
+      "name": "TOKEN",
+      "label": "Registration token"
+    }
+  ],
+  "service": {
+    "image": "myoung34/github-runner:ubuntu-noble",
+    "runtime": "virtual",
+    "env": {
+      "REPO_URL": "${REPO}",
+      "START_DOCKER_SERVICE": "true",
+      "DISABLE_AUTO_UPDATE": "true",
+      "DISABLE_AUTOMATIC_DEREGISTRATION": "true",
+      "CONFIGURED_ACTIONS_RUNNER_FILES_DIR": "/runner"
+    },
+    "secrets": {
+      "RUNNER_TOKEN": "${TOKEN}"
+    },
+    "volumes": [
+      {
+        "folder": "docker",
+        "path": "/var/lib/docker"
+      },
+      {
+        "folder": "runner",
+        "path": "/runner"
+      }
+    ],
+    "grace": 30,
+    "flows": [
+      {
+        "cron": "0 4 * * 0",
+        "steps": [
+          {
+            "id": "a",
+            "do": "version",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "do": "update"
+          }
+        ]
+      }
+    ]
+  }
+}
