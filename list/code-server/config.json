@@ -25,6 +25,9 @@
   ],
   "service": {
     "image": "codercom/code-server:4.149.0",
+    "env": {
+      "HOME": "/home/coder"
+    },
     "secrets": {
       "PASSWORD": "${PASSWORD}"
     },

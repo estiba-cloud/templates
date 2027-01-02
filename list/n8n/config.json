@@ -28,7 +28,8 @@
     "env": {
       "N8N_EDITOR_BASE_URL": "https://${DOMAIN}/",
       "N8N_WEBHOOK_URL": "https://${DOMAIN}/",
-      "N8N_PROXY_HOPS": "1"
+      "N8N_PROXY_HOPS": "1",
+      "HOME": "/home/node"
     },
     "secrets": {
       "N8N_ENCRYPTION_KEY": "${ENCRYPTION_KEY}"
@@ -36,7 +37,7 @@
     "volumes": [
       {
         "folder": "data",
-        "path": "/home/node/.n8n"
+        "path": "/home/node"
       }
     ],
     "grace": 30
