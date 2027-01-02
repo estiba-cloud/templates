@@ -53,6 +53,9 @@
    ],
    "service": {
     "image": "codercom/code-server:4.149.0",
+    "env": {
+     "HOME": "/home/coder"
+    },
     "secrets": {
      "PASSWORD": "${PASSWORD}"
     },
@@ -66,7 +69,7 @@
    },
    "logo": "list/code-server/logo.svg",
    "screenshot": "list/code-server/screenshot.webp",
-   "updatedAt": "2026-12-19T16:00:41.000Z"
+   "updatedAt": "2027-01-02T05:59:47.000Z"
   },
   {
    "id": "gitea",
@@ -376,7 +379,8 @@
     "env": {
      "N8N_EDITOR_BASE_URL": "https://${DOMAIN}/",
      "N8N_WEBHOOK_URL": "https://${DOMAIN}/",
-     "N8N_PROXY_HOPS": "1"
+     "N8N_PROXY_HOPS": "1",
+     "HOME": "/home/node"
     },
     "secrets": {
      "N8N_ENCRYPTION_KEY": "${ENCRYPTION_KEY}"
@@ -384,14 +388,14 @@
     "volumes": [
      {
       "folder": "data",
-      "path": "/home/node/.n8n"
+      "path": "/home/node"
      }
     ],
     "grace": 30
    },
    "logo": "list/n8n/logo.svg",
    "screenshot": "list/n8n/screenshot.webp",
-   "updatedAt": "2026-12-19T16:00:41.000Z"
+   "updatedAt": "2027-01-02T05:59:47.000Z"
   },
   {
    "id": "nocodb",
